@@ -1,0 +1,6 @@
+const $=id=>document.getElementById(id); async function refresh(){try{let r=await fetch('/api/stats.php',{cache:'no-store'}),d=await r.json(); if(!d.ok)return;
+$('online').textContent=d.online_devices;$('alerts').textContent=d.alerts_today;let g=d.gateway||{},v=d.device||{},m=d.metrics||{};
+$('gw').textContent=g.online?'GATEWAY ONLINE':'GATEWAY OFFLINE';$('gw').className='pill '+(g.online?'on':'off');
+$('device').textContent=v.device_id||'--';$('temp').textContent=v.temperature!=null?Number(v.temperature).toFixed(1)+' °C':'--';$('hum').textContent=v.humidity!=null?Number(v.humidity).toFixed(1)+' %':'--';
+$('rate').textContent=(m.packet_rate||0)+' / window';$('conn').textContent=m.connection_rate||0;$('bytes').textContent=(m.outbound_bytes||0)+' B';$('status').textContent=m.security_status||'NORMAL';$('updated').textContent='Last dashboard refresh: '+new Date().toLocaleTimeString();}
+catch(e){$('updated').textContent='Waiting for Render service / API…';}} refresh();setInterval(refresh,3000);

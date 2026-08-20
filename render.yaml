@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: iot-botnet-ids
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health.php
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: iot-botnet-ids-db
+          property: connectionString
+      - key: DEVICE_API_KEY
+        generateValue: true
+
+databases:
+  - name: iot-botnet-ids-db
+    plan: free
+    databaseName: iot_botnet_ids
+    user: iot_botnet_ids
