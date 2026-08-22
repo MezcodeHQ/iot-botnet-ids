@@ -94,6 +94,9 @@ try {
     ");
 
 
+    // Add simulation mode for upgraded dashboard / controlled testing
+    $pdo->exec("ALTER TABLE traffic_metrics ADD COLUMN IF NOT EXISTS simulation_mode VARCHAR(32) DEFAULT 'NORMAL'");
+
     // ========================================================
     // SECURITY EVENTS
     // ========================================================

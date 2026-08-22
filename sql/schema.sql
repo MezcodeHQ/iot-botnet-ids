@@ -10,8 +10,10 @@ CREATE TABLE IF NOT EXISTS devices (
 CREATE TABLE IF NOT EXISTS traffic_metrics (
  id BIGSERIAL PRIMARY KEY, device_id VARCHAR(64) NOT NULL, packet_rate INTEGER DEFAULT 0,
  connection_rate INTEGER DEFAULT 0, outbound_bytes BIGINT DEFAULT 0,
- security_status VARCHAR(20) DEFAULT 'NORMAL', created_at TIMESTAMPTZ DEFAULT NOW()
+ security_status VARCHAR(20) DEFAULT 'NORMAL', simulation_mode VARCHAR(32) DEFAULT 'NORMAL',
+ created_at TIMESTAMPTZ DEFAULT NOW()
 );
+ALTER TABLE traffic_metrics ADD COLUMN IF NOT EXISTS simulation_mode VARCHAR(32) DEFAULT 'NORMAL';
 CREATE TABLE IF NOT EXISTS security_events (
  id BIGSERIAL PRIMARY KEY, gateway_id VARCHAR(64), device_id VARCHAR(64), attack_type VARCHAR(100),
  threat_level VARCHAR(20), description TEXT, packet_rate INTEGER DEFAULT 0,
