@@ -107,9 +107,13 @@ try {
     ]);
 
 } catch (Throwable $e) {
-    error_log('[stats.php] '.$e->getMessage());
-    out([
+    http_response_code(500);
+
+    echo json_encode([
         'ok' => false,
-        'message' => 'Dashboard statistics unavailable'
-    ], 500);
+        'message' => 'Dashboard statistics unavailable',
+        'error' => $e->getMessage(),
+        'file' => basename($e->getFile()),
+        'line' => $e->getLine()
+    ], JSON_PRETTY_PRINT);
 }
