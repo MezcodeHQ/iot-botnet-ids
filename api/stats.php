@@ -19,20 +19,39 @@ try {
         LIMIT 1
     ")->fetch() ?: null;
 
-    $device = $pdo->query("
-        SELECT
-            device_id,
-            ip,
-            mac,
-            temperature,
-            humidity,
-            last_seen,
-            (last_seen > NOW() - INTERVAL '90 seconds') AS online
-        FROM devices
-        ORDER BY last_seen DESC
-        LIMIT 1
-    ")->fetch() ?: null;
+   $deviceStmt = $pdo->query("
+    SELECT
+        id,
+        device_id,
+        ip,
+        mac,
+        temperature,
+        humidity,
+        packet_rate,
+        connection_rate,
+        outbound_bytes,
+        gateway_status,
+        simulation_mode,
+        last_seen,
 
+        CASE
+            WHEN last_seen > NOW() - INTERVAL '90 seconds'
+            THEN TRUE
+            ELSE FALSE
+        END AS online
+
+    FROM devices
+
+    ORDER BY last_seen DESC
+
+    LIMIT 1
+");
+
+$device = $deviceStmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$device) {
+    $device = null;
+}
     $hasMode = (bool)$pdo->query("
         SELECT EXISTS (
             SELECT 1
