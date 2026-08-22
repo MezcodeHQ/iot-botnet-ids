@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>IoT Botnet IDS Command Center</title>
-<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/style.css?v=20260822-2">
 </head>
 <body>
 <div class="bg"></div>
@@ -61,5 +61,5 @@
 
 <section class="card flow-card"><small>SYSTEM ARCHITECTURE</small><h3>Live System Flow</h3><div class="flow"><i>DHT11</i><em>→</em><i>ESP8266</i><em>→</em><i>ESP32 IDS</i><em>→</em><i>Render API</i><em>→</em><i>PostgreSQL</i><em>→</em><i>Dashboard</i></div><p id="updated">Waiting for telemetry…</p></section>
 </main>
-<script src="/assets/app.js"></script>
+<script src="/assets/app.js?v=20260822-2"></script>
 </body></html>
